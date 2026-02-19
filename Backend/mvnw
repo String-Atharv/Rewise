@@ -1,0 +1,32 @@
+#!/bin/sh
+# Maven Wrapper
+# Adapted from https://github.com/apache/maven-wrapper
+
+set -e
+
+WRAPPER_JAR="$(dirname "$0")/.mvn/wrapper/maven-wrapper.jar"
+WRAPPER_PROPERTIES="$(dirname "$0")/.mvn/wrapper/maven-wrapper.properties"
+
+if [ -f "$WRAPPER_PROPERTIES" ]; then
+    MAVEN_DIST_URL=$(grep 'distributionUrl' "$WRAPPER_PROPERTIES" | cut -d'=' -f2-)
+fi
+
+MAVEN_HOME="$HOME/.m2/wrapper/dists/$(basename "$MAVEN_DIST_URL" .zip)"
+
+if [ ! -d "$MAVEN_HOME" ]; then
+    echo "Downloading Maven..."
+    mkdir -p "$MAVEN_HOME"
+    TEMP_FILE=$(mktemp)
+    curl -sL "$MAVEN_DIST_URL" -o "$TEMP_FILE"
+    unzip -qo "$TEMP_FILE" -d "$MAVEN_HOME"
+    rm "$TEMP_FILE"
+fi
+
+MAVEN_BIN=$(find "$MAVEN_HOME" -name "mvn" -path "*/bin/mvn" | head -1)
+
+if [ -z "$MAVEN_BIN" ]; then
+    echo "Error: Maven binary not found after download."
+    exit 1
+fi
+
+exec "$MAVEN_BIN" "$@"

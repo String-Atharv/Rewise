@@ -1,0 +1,221 @@
+.results-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: var(--space-xl);
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+/* Score Hero */
+.score-hero {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+}
+
+.score-emoji {
+    font-size: 3rem;
+    margin-bottom: var(--space-sm);
+    animation: pulse 2s ease infinite;
+}
+
+.score-label {
+    font-size: var(--font-2xl);
+    font-weight: 800;
+    margin-bottom: var(--space-lg);
+    letter-spacing: -0.03em;
+}
+
+.score-circle {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto var(--space-md);
+}
+
+.score-ring {
+    width: 100%;
+    height: 100%;
+}
+
+.score-ring-fill {
+    animation: scoreRingFill 1.2s ease forwards;
+}
+
+@keyframes scoreRingFill {
+    from {
+        stroke-dasharray: 0 327;
+    }
+}
+
+.score-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-number {
+    font-size: var(--font-2xl);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.score-total {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+}
+
+.score-percentage {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Streak */
+.result-streak {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-lg) !important;
+}
+
+.result-streak-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.streak-flame {
+    font-size: 1.75rem;
+}
+
+.result-streak-count {
+    font-size: var(--font-md);
+    font-weight: 700;
+}
+
+.result-streak-best {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+}
+
+/* Breakdown */
+.breakdown-section {
+    margin-bottom: var(--space-xl);
+}
+
+.section-title {
+    font-size: var(--font-md);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+}
+
+.breakdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.breakdown-item {
+    padding: var(--space-lg) !important;
+    border-left: 4px solid transparent;
+}
+
+.breakdown-item.correct {
+    border-left-color: var(--success);
+}
+
+.breakdown-item.wrong {
+    border-left-color: var(--error);
+}
+
+.breakdown-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.result-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-round);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-xs);
+    font-weight: 700;
+}
+
+.badge-correct {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.badge-wrong {
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+.breakdown-q {
+    font-size: var(--font-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.breakdown-question {
+    font-size: var(--font-sm);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: var(--space-md);
+}
+
+.breakdown-answers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-sm);
+}
+
+.answer-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-sm);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+}
+
+.answer-row.correct {
+    background: var(--success-bg);
+}
+
+.answer-row.wrong {
+    background: var(--error-bg);
+}
+
+.answer-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.answer-value {
+    font-weight: 600;
+}
+
+.breakdown-explanation {
+    font-size: var(--font-xs);
+    color: var(--text-secondary);
+    line-height: 1.5;
+    padding: var(--space-sm);
+    background: var(--bg-primary);
+    border-radius: var(--radius-sm);
+    font-style: italic;
+}
+
+/* Actions */
+.results-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}

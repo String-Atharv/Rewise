@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: rewise-postgres
+    environment:
+      POSTGRES_DB: rewise_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: changemeinprod!
+    ports:
+      - "5433:5432"
+    volumes:
+      - rewise_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  adminer:
+    image: adminer
+    container_name: rewise-adminer
+    restart: always
+    ports:
+      - "8082:8080"
+
+volumes:
+  rewise_pgdata:

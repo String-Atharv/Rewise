@@ -1,0 +1,153 @@
+.history-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: var(--space-lg);
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+.history-header {
+    margin-bottom: var(--space-xl);
+}
+
+.history-header .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-md);
+    font-size: var(--font-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.history-header h1 {
+    font-size: var(--font-2xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.history-header p {
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: var(--space-3xl) var(--space-lg);
+}
+
+.empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--space-md);
+}
+
+.empty-state h2 {
+    font-size: var(--font-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+    margin-bottom: var(--space-xl);
+}
+
+/* History List */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.history-card {
+    padding: var(--space-lg) !important;
+    cursor: default;
+}
+
+.history-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-sm);
+}
+
+.history-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.history-topic {
+    font-size: var(--font-md);
+    font-weight: 700;
+}
+
+.history-date {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.history-score {
+    font-size: var(--font-lg);
+    font-weight: 800;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-md);
+}
+
+.history-score.score-high {
+    color: var(--success);
+    background: var(--success-bg);
+}
+
+.history-score.score-mid {
+    color: var(--warning);
+    background: #FFF3E0;
+}
+
+.history-score.score-low {
+    color: var(--error);
+    background: var(--error-bg);
+}
+
+/* Progress Bar */
+.history-bar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.history-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.history-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transition: width 0.6s ease;
+}
+
+.history-bar-fill.score-high {
+    background: var(--success);
+}
+
+.history-bar-fill.score-mid {
+    background: var(--warning);
+}
+
+.history-bar-fill.score-low {
+    background: var(--error);
+}
+
+.history-detail {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+    white-space: nowrap;
+}
